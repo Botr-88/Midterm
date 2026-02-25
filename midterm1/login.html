@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clinical Information System - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(to right, #2f4f2f, #4f7f4f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            width: 320px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+            color: #2f4f2f;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2f4f2f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3f6f3f;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Clinical Information System</h2>
+    <p>Login</p>
+
+    <input type="text" id="employeeId" placeholder="Employee ID">
+    <input type="password" id="password" placeholder="Password">
+
+    <select id="role">
+        <option disabled selected>Select Role</option>
+        <option value="Nurse">Nurse</option>
+        <option value="Admin">Admin</option>
+        <option value="Anonymous">Anonymous</option>
+    </select>
+
+    <button onclick="login()">Login</button>
+
+    <div id="error" class="error"></div>
+</div>
+
+<script>
+function login() {
+
+    const id = document.getElementById("employeeId").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const role = document.getElementById("role").value;
+    const errorDiv = document.getElementById("error");
+
+    const users = [
+        { id: "nurse01", password: "nurse123", role: "Nurse" },
+        { id: "admin01", password: "admin123", role: "Admin" },
+        { id: "guest01", password: "guest123", role: "Anonymous" }
+    ];
+
+    const user = users.find(u =>
+        u.id === id &&
+        u.password === password &&
+        u.role === role
+    );
+
+    if (user) {
+        sessionStorage.setItem("loggedInUser", JSON.stringify(user));
+        window.location.href = user.role.toLowerCase() + ".html";
+    } else {
+        errorDiv.textContent = "Invalid ID, Password, or Role!";
+    }
+}
+</script>
+
+</body>
+</html>

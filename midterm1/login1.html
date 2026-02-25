@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulsePoint Clinical System - Login</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f0f5f0;
+        }
+
+        /* Navigation Menu */
+        .navbar {
+            background-color: #2f4f2f;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 30px;
+            color: white;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            background-color: #4f7f4f;
+            border-radius: 5px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2f4f2f;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background-color: #2f4f2f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4f7f4f;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 500px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .navbar a {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navigation Menu -->
+<div class="navbar">
+    <div class="logo">PulsePoint Hospital</div>
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="#">About</a>
+        <a href="#">Visiting Hours</a>
+        <a href="#">Contact</a>
+    </div>
+</div>
+
+<!-- Login Form -->
+<div class="container">
+    <h2>Staff Login</h2>
+
+    <input type="text" id="employeeId" placeholder="Employee ID">
+    <input type="password" id="password" placeholder="Password">
+
+    <select id="role">
+        <option disabled selected>Select Role</option>
+        <option value="Nurse">Nurse</option>
+        <option value="Admin">Admin</option>
+        <option value="Anonymous">Anonymous</option>
+    </select>
+
+    <button onclick="login()">Login</button>
+    <div id="error" class="error"></div>
+</div>
+
+<script>
+function login() {
+    const id = document.getElementById("employeeId").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const role = document.getElementById("role").value;
+    const errorDiv = document.getElementById("error");
+
+    const users = [
+        { id: "nurse01", password: "nurse123", role: "Nurse" },
+        { id: "admin01", password: "admin123", role: "Admin" },
+        { id: "guest01", password: "guest123", role: "Anonymous" }
+    ];
+
+    const user = users.find(u => 
+        u.id === id && 
+        u.password === password && 
+        u.role === role
+    );
+
+    if(user) {
+        sessionStorage.setItem("loggedInUser", JSON.stringify(user));
+        window.location.href = user.role.toLowerCase() + ".html";
+    } else {
+        errorDiv.textContent = "Invalid ID, Password, or Role!";
+    }
+}
+</script>
+
+</body>
+</html>
